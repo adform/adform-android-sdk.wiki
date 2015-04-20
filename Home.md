@@ -1,6 +1,6 @@
 # Adform Advertising Android SDK
 
-### [Getting started](https://github.com/adform/adform-android-sdk/wiki/Getting-Started)
+### [Getting Started](https://github.com/adform/adform-android-sdk/wiki/Getting-Started)
 
 ### Integrating Adform Advertising SDK
 
