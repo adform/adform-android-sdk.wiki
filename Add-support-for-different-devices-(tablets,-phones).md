@@ -1,4 +1,4 @@
-### Adding support for different devices (tablets, phones)
+### Add support for different devices (tablets, phones)
 
 The easiest way to add support for tablet and phone devices is to import different xml's for both screen types. To do that, in addition to default layout, add an xml layout for larger screen type, for e.g.  add a folder `layout-sw600dp` that targets tablet devices with smallest screen of 600dp and add an xml layout with different banner size to it.
 
