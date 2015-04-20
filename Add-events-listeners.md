@@ -1,4 +1,4 @@
-### Adding basic event listeners
+### Basic event listeners
 
 To add an event listener to a class, first the class must declare an `AdListener` interface...
 
@@ -20,7 +20,7 @@ To add an event listener to a class, first the class must declare an `AdListener
 
 		adView.setListener(this);
 		
-### Adding additional event listeners
+### Additional event listeners
 
 There are more events that can be received when implementing `AdStateListener` interface.
 At the moment, only `onAdVisibilityChange` event can be captured, but in the future there will be additional events:
