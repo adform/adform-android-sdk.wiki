@@ -10,7 +10,7 @@
 
 ### Other
 
-* [Fallback support](https://github.com/adform/adform-android-sdk/wiki/Fallback-support)
-* [Implementing event listeners](https://github.com/adform/adform-android-sdk/wiki/Implementing-event-listeners)
-* [Implementing support for different devices (tablets, phones)](https://github.com/adform/adform-android-sdk/wiki/Implementing-support-for-different-devices-(tablets,-phones))
+* [Fallback Support](https://github.com/adform/adform-android-sdk/wiki/Fallback-support)
+* [Implementing Event Listeners](https://github.com/adform/adform-android-sdk/wiki/Implementing-event-listeners)
+* [Implementing Support for Different Devices (Tablets, Phones)](https://github.com/adform/adform-android-sdk/wiki/Implementing-support-for-different-devices-(tablets,-phones))
 * [Implementating ListView](https://github.com/adform/adform-android-sdk/wiki/Implementating-ListView)
