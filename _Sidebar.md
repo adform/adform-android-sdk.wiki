@@ -5,8 +5,6 @@ Integrating Adform Advertising SDK
 
 * [Integrating Banner Ad](https://github.com/adform/adform-android-sdk/wiki/Integrating-Banner-Ad)
 * [Integrating Interstitial Ad](https://github.com/adform/adform-android-sdk/wiki/Integrating-Interstitial-Ad)
-* [Integrating Full Screen Overlay Ad](https://github.com/adform/adform-android-sdk/wiki/Integrating-Full-Screen-Overlay-Ad)
-* [Integrating Adhesion Ad](https://github.com/adform/adform-android-sdk/wiki/Integrating-Adhesion-Ad)
 * [Adding Custom Values](https://github.com/adform/adform-android-sdk/wiki/Adding-Custom-Values)
 
 Other
