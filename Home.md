@@ -4,7 +4,7 @@
 
 ### Integrating Adform Advertising SDK
 
-* [Integrating Banner Ad](https://github.com/adform/adform-android-sdk/wiki/Integrating-Banner-Ad)
+* [Integrating Inline Ad](https://github.com/adform/adform-android-sdk/wiki/Integrating-Banner-Ad)
 * [Integrating Interstitial Ad](https://github.com/adform/adform-android-sdk/wiki/Integrating-Interstitial-Ad)
 * [Adding Custom Values](https://github.com/adform/adform-android-sdk/wiki/Adding-Custom-Values)
 
