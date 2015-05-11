@@ -1,16 +1,19 @@
-# Getting Started
-
-Adform brings brand advertising to the programmatic era at scale, making display advertising simple, relevant and rewarding!
 
 ## 1. General Info
 
 * AdformSDK runs on Android 4.0, so created project version should be 4.0 and above.
 
-![alt tag](https://github.com/adform/adform-android-sdk/blob/master/img/Screenshot%202014-11-20%2012.50.06.png)
+![alt tag](img/Screenshot 2014-11-20 12.50.06.png)
 
 * The instructions described here are done on Android studio. These instructions should also be compatible with Intelli J.
 
-## 2. Setting up library dependencies
+
+## 2. Setting up libraries
+
+Importing library can be achieved in two ways - manually and using maven repository. Its easier to use maven repository, though manual import may be used when specific version is needed.
+
+### 2.1 Using maven repository
+
 
 * To add a library to the dependencies, first we need to specify repository location. This can be done by editing `build.gradle` file and by inserting snippet (specified below) right above the `android` configuration group. 
 
@@ -25,46 +28,210 @@ Adform brings brand advertising to the programmatic era at scale, making display
 		
 	    ...
         dependencies {
-		    compile 'com.google.android.gms:play-services:6.5.87'
-			compile 'com.adform.advertising.sdk:advertising-sdk:1.0.2'
+        	...
+			compile 'com.adform.advertising.sdk:advertising-sdk:2.0.0'
+			...
         }
         ...
         
-* How to add Google Play Services to Your Project please follow these instructions: https://developer.android.com/google/play-services/setup.html#Setup
+### 2.2 Manual import
 
-![alt tag](https://github.com/adform/adform-android-sdk/blob/master/img/Screenshot%202015-01-15%2018.15.59.png)
 
-## 3. Extend Application class
+* Download project library `AdformSdk.jar` latest version.
+* Insert library into your project.
+
+![alt tag](img/Screenshot 2014-11-20 12.52.22.png)
+
+* Right click it and hit `Add as Library...`
+
+![alt tag](img/Screenshot 2014-11-20 12.55.11.png)
+
+* Make sure it is loaded with gradle
+
+	    ...
+        dependencies {
+        	...
+			compile fileTree(dir: 'libs', include: ['*.jar'])
+			...
+        }
+        ...
+        
+## 3. Set up Google Play and Adform SDK
+
+* By default, AdformSdk needs `Google Play` services, so if your project does not have it already, please insert it.
+
+	    dependencies {
+	    	...
+    	    compile 'com.google.android.gms:play-services:7.0.0'
+    	    ...
+	    }
+
+#### Sample build.gradle:
+
+```gradle
+
+apply plugin: 'com.android.application'
+
+// This can be used if using maven repository to include library
+// repositories {
+//      maven { url "https://github.com/adform/adform-android-sdk/raw/master/releases/" }
+// }
+
+android {
+    compileSdkVersion 20
+    buildToolsVersion "19.1.0"
+
+    defaultConfig {
+        applicationId "com.adform.adformdemo"
+        minSdkVersion 14
+        targetSdkVersion 20
+        versionCode 1
+        versionName "1.0"
+    }
+    buildTypes {
+        release {
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+}
+
+dependencies {
+    compile fileTree(dir: 'libs', include: ['*.jar'])
+    compile 'com.google.android.gms:play-services:7.0.0'
+
+    // This is used if using maven repository
+    // compile 'com.adform.advertising.sdk:advertising-sdk:2.0.0'
+}
+
+
+```
+
+* For more infromation how to add Google Play Services to your project please follow these instructions: https://developer.android.com/google/play-services/setup.html#Setup
+
+## 4. Extend Application class
 
 For the SDK to work properly, you need to extend a default or use already created  `Application` class and add two steps.
 
 * Initialize service by adding `adService = AdApplicationService.init();`
 * Implement `AdApplicationService.ServiceListener` interface.
 
-![alt tag](https://github.com/adform/adform-android-sdk/blob/master/img/Screenshot%202014-11-20%2013.24.09.png)
+#### Sample Application class
 
-## 4. Update AndroidManifest.xml
+```java
+
+public class DemoApplication extends Application implements AdApplicationService.ServiceListener {
+
+    private AdApplicationService adService;
+
+    @Override
+    public void onCreate() {
+        super.onCreate();
+        // [mandatory] Initializes application service
+        adService = AdApplicationService.init();
+    }
+
+    // [mandatory] A mandatory method for the SDK to work properly
+    @Override
+    public AdApplicationService getAdService() {
+        return adService;
+    }
+}
+
+```
+
+## 5. Update AndroidManifest.xml
 
 Update `AndroidManifest.xml` with additional information.
 
-* Add internet reachability and external storage permissions. This can be done by inserting snippet shown below between the `<manifest></manifest>` tags.
+* Add proper permissions for the sdk to work properly. This can be done by inserting snippet shown below between the `<manifest></manifest>` tags.
 
-        <uses-permission android:name="android.permission.INTERNET" />
-        <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-        <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
-        <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
-		    
+```xml
+
+<!--[mandatory] Base permissions that are used in sdk-->
+<uses-permission android:name="android.permission.INTERNET" />
+<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+<!--[optional] This is needed for additional information to be sent when collecting data-->
+<uses-permission android:name="android.permission.READ_PHONE_STATE" />
+<!--[optional] This is needed for additional information to be sent when collecting data-->
+<uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+<!--[optional] This is needed when location data is used in ad requests-->
+<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+
+```
+
 * The SDK needs an additional window to display its various states. To do that, insert snippet shown below between `<application></application>` tags.
 
-		<activity
-                android:theme="@android:style/Theme.Translucent.NoTitleBar"
-                android:name="com.adform.sdk.activities.AdActivity" android:configChanges="orientation|keyboard|keyboardHidden|screenSize|screenLayout|uiMode"/>
+```xml
+
+<activity
+        android:theme="@android:style/Theme.Translucent.NoTitleBar"
+        android:name="com.adform.sdk.activities.AdActivity" android:configChanges="orientation|keyboard|keyboardHidden|screenSize|screenLayout|uiMode"/>
+                
+```
 
 * Sign app to use earlier created application class by adding `android:name=".DemoApplication"` in `<application>` properties.
 
-        <application
-            android:name=".DemoApplication"...      
-        
-![alt tag](https://github.com/adform/adform-android-sdk/blob/master/img/Screenshot%202014-11-20%2013.24.22.png)
+```xml
 
+<application
+    android:name=".DemoApplication"...      
+
+```
+        
+#### Sample AndroidManifest.xml:
+
+```xml
+   
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.adform.adformdemo" >
+
+    <!--Permissions that are used in AdformSDK-->
+
+    <!--[mandatory] Base permissions that are used in sdk-->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <!--[optional] This is needed for additional information to be sent when collecting data-->
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <!--[optional] This is needed for additional information to be sent when collecting data-->
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <!--[optional] This is needed when location data is used in ad requests-->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+
+    <!--[mandatory] 'android:name=".DemoApplication"' must be set to the extended Application class with SDK implementation-->
+    <application
+        android:name=".DemoApplication"
+        android:allowBackup="true"
+        android:icon="@drawable/ic_launcher"
+        android:label="@string/app_name"
+        android:theme="@style/AppTheme">
+        <activity
+            android:name=".SampleActivity"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!--[mandatory] Must be set for the SDK to work properly -->
+        <activity
+            android:name="com.adform.sdk.activities.AdActivity"
+            android:configChanges="orientation|keyboard|keyboardHidden|screenSize|screenLayout|uiMode"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
+    </application>
+
+</manifest>
+
+        
+```
+  
 And you're set!

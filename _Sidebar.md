@@ -1,15 +1,22 @@
 [Home](https://github.com/adform/adform-android-sdk/wiki)  
-[Getting started](https://github.com/adform/adform-android-sdk/wiki/Getting-Started)
+[Getting Started](https://github.com/adform/adform-android-sdk/wiki/Getting-Started)
 
-Integrating Adform Advertising SDK
+**Basic integrations**
 
 * [Integrating Inline Ad](https://github.com/adform/adform-android-sdk/wiki/Integrating-Inline-Ad)
+* [Integrating Full Screen Overlay Ad](https://github.com/adform/adform-android-sdk/wiki/Integrating-Full-Screen-Overlay-Ad)
 * [Integrating Interstitial Ad](https://github.com/adform/adform-android-sdk/wiki/Integrating-Interstitial-Ad)
+* [Integrating Adhesion Ad](https://github.com/adform/adform-android-sdk/wiki/Integrating-Adhesion-Ad)
+
+**Advanced integrations**
+
+* [Advanced integration of Inline Ad](https://github.com/adform/adform-android-sdk/wiki/Advanced-integration-of-Inline-Ad)
+* [Advanced integration of Full Screen Overlay Ad](https://github.com/adform/adform-android-sdk/wiki/Advanced-integration-of-Full-Screen-Overlay-Ad)
+* [Advanced integration of Interstitial Ad](https://github.com/adform/adform-android-sdk/wiki/Advanced-integration-of-Interstitial-Ad)
+* [Advanced integration of Adhesion Ad](https://github.com/adform/adform-android-sdk/wiki/Advanced-integration-of-Adhesion-Ad)
+* [Advanced integration of AdInline ListView](https://github.com/adform/adform-android-sdk/wiki/Advanced-integration-of-AdInline-ListView)
+
+**Other**
+
 * [Adding Custom Values](https://github.com/adform/adform-android-sdk/wiki/Adding-Custom-Values)
-
-Other
-
-* [Fallback Support](https://github.com/adform/adform-android-sdk/wiki/Fallback-support)
-* [Implementing Event Listeners](https://github.com/adform/adform-android-sdk/wiki/Implementing-event-listeners)
-* [Implementing Support for Different Devices (Tablets, Phones)](https://github.com/adform/adform-android-sdk/wiki/Implementing-support-for-different-devices-(tablets,-phones))
-* [Implementating ListView](https://github.com/adform/adform-android-sdk/wiki/Implementating-ListView)
+* [Location](https://github.com/adform/adform-android-sdk/wiki/Location)

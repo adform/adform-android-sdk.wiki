@@ -1,74 +1,143 @@
-## Basic AdformSDK Banner View implementation
-
 ### Preparing view in xml
 
-To add a banner view, insert a view with a path of `com.adform.sdk.view.AdView`. For the view to load an ad, you need to:
+To add a banner view, insert a view with a path of `com.adform.sdk.pub.views.AdInline`. For the view to load an ad, you need to:
 
 * Define a master tag id by adding `mastertag_id`
 * Define banner size by adding `ad_width` and `ad_height`. 
 
 An example of view insert into a layout can be found below:
 
-	<com.adform.sdk.view.AdView
-	        android:id="@+id/custom_ad_view"
-	        mastertag_id="111111"
-	        ad_width="320"
-	        ad_height="50"
-	        android:layout_width="wrap_content"
-	        android:layout_height="wrap_content"
-	        android:gravity="center_horizontal" />
+```xml
 
+<com.adform.sdk.pub.views.AdInline
+        android:id="@+id/custom_ad_view"
+        mastertag_id="111111"
+        ad_width="320"
+        ad_height="50"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
 
-![alt tag](https://github.com/adform/adform-android-sdk/blob/master/img/Screenshot%202014-11-20%2013.33.48.png)
+```
 
-### Preparing view in programmable code
+### Preparing view in code
 
 For the SDK to work properly, a set of events ( **destroy**, **return**, **pause** ) should be provided from the Fragment/Activity. This can be done by doing these steps: 
 	
-1. Get created view instance
+1) Get created view instance
 
-		adView = (AdView) view.findViewById(R.id.custom_ad_view);
 
-2. Report **onDestroy**, **onResume**,**onPause** events to the view
 
-        @Override
-        protected void onDestroy() {
-            super.onDestroy();
-            adView.destroy();
-        }
-    
-        @Override
-        protected void onResume() {
-            super.onResume();
-            adView.onResume();
-        }
-    
-        @Override
-        protected void onPause() {
-            super.onPause();
-            adView.onPause();
-        }
+```java
 
-3. When ad is ready, use `loadAd()` to start loading.
+private AdInline adInline;
 
-		adView.loadAd();
-	
-	Because ad needs to be initialized before using this (`onResume()` must be called first), there are some cases that cant cover this. So to force ad loading, use `forceLoadAd()` instead.
-	
-		adView.forceLoadAd();
-
-Note that master tag id and size parameters can be set from programmable code too.
-
-* To set master tag you need to use 
-
-		adView.setMasterTagId(111111);
+@Override
+protected void onCreate(Bundle savedInstanceState) {
+    super.onCreate(savedInstanceState);
+    setContentView(R.layout.activity_adinline);
+    adInline = (AdInline) findViewById(R.id.custom_ad_view);
+}
 		
-Same goes for size parameters. 
+```
 
-* To set them, you can use class `AdSize`. 
+2) Report **onDestroy**, **onResume**,**onPause** events to the view
 
-		adView.setAdSize(new AdSize(320, 50));
+```java
 
-![alt tag](https://github.com/adform/adform-android-sdk/blob/master/img/Screenshot%202014-11-20%2015.52.59.png)
+@Override
+protected void onResume() {
+    super.onResume();
+    if (adInline != null)
+        adInline.onResume();
+}
 
-Thats it! You are ready to go.
+@Override
+protected void onPause() {
+    super.onPause();
+    if (adInline != null)
+        adInline.onPause();
+}
+
+@Override
+protected void onDestroy() {
+    super.onDestroy();
+    if (adInline != null)
+        adInline.destroy();
+}
+        
+```
+
+Note that `Fragment` has slightly different methods than `Activity`, so if you are implementing code on `Fragment`, it should be `public void onResume()`, `public void onPause()`, `public void onDestroy()`.
+
+3) When ad is ready, use `loadAd()` to start loading.
+
+```java
+
+adInline.loadAd();
+		
+```
+
+#### Parameter setting	
+
+Note that some parameters can be set from both, xml layout and programmable code. If both are set, setting from programmable code overrides the xml one.
+
+* To set master tag you can use 
+In XML:
+
+```xml
+<com.adform.sdk.pub.views.AdInline
+    mastertag_id="111111"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content" />
+
+```
+
+In code:
+
+```java
+
+adInline.setMasterTagId(111111);
+
+```
+		
+* To set ad size you can use
+
+In XML:
+
+```xml
+<com.adform.sdk.pub.views.AdInline
+    ad_height="50"
+    ad_width="320"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content" />
+    
+```
+
+In code: 
+
+```java
+
+adInline.setAdSize(new AdSize(320, 50));
+		
+```
+
+* To set debug mode you can use
+
+In XML:
+
+```xml
+
+<com.adform.sdk.pub.views.AdInline
+    debug_mode="true"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content" /> 
+
+```
+
+In code: 
+
+```java
+
+adInline.setDebugMode(true);
+		
+```
