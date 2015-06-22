@@ -29,7 +29,7 @@ Importing library can be achieved in two ways - manually and using maven reposit
 	    ...
         dependencies {
         	...
-			compile 'com.adform.advertising.sdk:advertising-sdk:2.0.2'
+			compile 'com.adform.advertising.sdk:advertising-sdk:2.0.3'
 			...
         }
         ...
@@ -100,7 +100,7 @@ dependencies {
     compile 'com.google.android.gms:play-services:7.0.0'
 
     // This is used if using maven repository
-    // compile 'com.adform.advertising.sdk:advertising-sdk:2.0.2'
+    // compile 'com.adform.advertising.sdk:advertising-sdk:2.0.3'
 }
 
 
