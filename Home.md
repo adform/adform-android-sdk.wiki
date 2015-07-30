@@ -1,4 +1,4 @@
-##  Adform Advertising Android SDK
+##  Adform Advertising SDK for Android
 
 Adform brings brand advertising to the programmatic era at scale, making display advertising simple, relevant and rewarding!
 
