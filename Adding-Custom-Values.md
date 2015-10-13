@@ -1,6 +1,6 @@
 ### Adding custom values to AdformSDK
 
-To add custom values with the ad, you can use static class `AdformSDK` and its method `setPublisherIdAndCustomData(int, HashMap<String ,String>)`. 
+To add custom values with the add, you can use a static class `AdformSDK` and its method `setPublisherIdAndCustomData(int, HashMap<String ,String>)`. 
 
 Note that #1 parameter is publisher id and #2 is a set of custom data. 
 

@@ -5,36 +5,26 @@ By using `setMaxPageChange(int)` you can change the page change limit, when ad s
 
 ### Using ViewPager overriden events
 
-For the `AdInterstitial` to work properly, it uses some listeners that are hooked on the `ViewPager`. 
+For the `AdInterstitial` to work properly, we need to provide additional data for it to work properly. Such data is provided from the ViewPager class.
 
-Used listeners: 
+#### Manually indicate page change
 
-* `setOnTouchListener(View.OnTouchListener)`
-* `setOnPageChangeListener(ViewPager.OnPageChangeListener)`
+By default, `AdInterstitial` class will automatically change page change count by using `ViewPager.OnPageChangeListener` class.
 
-If your implementations needs these listeners, you need to declare in the `AdInterstitial` that you will be doing the internal implementation by using:
-
-* setOverridePagerPageChangeListener(boolean)
-* setOverridePagerTouchEvent(boolean)
-
-And for the `AdInterstitial` to **continue working**, you need to invoke its event manually. These events are `onPagerTouchEvent(MotionEvent)` and `increaseShownPageCount()`. 
+If your implementation needs this listener, you need to declare in the `AdInterstitial` that you will be doing the internal implementation by hand. You can do this by: 
 
 ```java
+// Indicates that page change is done by hand.
+adInterstitial.setOverridePagerPageChangeListener(true);
 
-pager.setOnTouchListener(new View.OnTouchListener() {
-    @Override
-    public boolean onTouch(View v, MotionEvent event) {
-        adInterstitial.onPagerTouchEvent(event);
-        return adInterstitial.isAdReady();
-    }
-});
-    
+// Implements change listener with manual page count increase.
 pager.setOnPageChangeListener(new ViewPager.OnPageChangeListener() {
     @Override
     public void onPageScrolled(int position, float positionOffset, int positionOffsetPixels) { }
 
     @Override
     public void onPageSelected(int position) {
+    	// Increase page count for the AdInterstitial
         adInterstitial.increaseShownPageCount();
     }
 
@@ -42,4 +32,43 @@ pager.setOnPageChangeListener(new ViewPager.OnPageChangeListener() {
     public void onPageScrollStateChanged(int state) { }
 });
     
+```
+#### Manualy implement PageableAdHandler interface
+
+For the `AdInterstitial` to work properly, it needs a ViewPager with `PageableAdHandler` interface. This is done automatically by using `BasicInterstitialPager` class instead of basic ViewPager. 
+
+To implement such functionality yourself, you need to: 
+	
+* Extend ViewPager
+* Implement PageableAdHandler interface
+* Override initAdContainer(TouchHandler touchHandler)
+* Provide touch events from `onInterceptTouchEvent(MotionEvent ev)` method to the `TouchHandler`'s `handleTouch(MotionEvent event)` method.
+
+How to do all of this can be seen in the snippet below:
+
+```java
+public class BasicInterstitialPager extends ViewPager implements PageableAdHandler {
+
+    TouchHandler touchHandler;
+
+    public BasicInterstitialPager(Context context) {
+        super(context);
+    }
+
+    public BasicInterstitialPager(Context context, AttributeSet attrs) {
+        super(context, attrs);
+    }
+
+    @Override
+    public boolean onInterceptTouchEvent(MotionEvent ev) {
+        if (touchHandler == null)
+            return super.onInterceptTouchEvent(ev);
+        return touchHandler.handleTouch(ev);
+    }
+
+    @Override
+    public void initAdContainer(TouchHandler touchHandler) {
+        this.touchHandler = touchHandler;
+    }
+}
 ```

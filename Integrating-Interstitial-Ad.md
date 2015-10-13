@@ -16,7 +16,7 @@ To use `ViewPager` we need to position it in the layout XML file.
             
 ```
             
-Then we need create a fragment, that will be used for swiping. For this purpose we will be using a simple `EmptyFragment` with a text inside, that shows the page number. 
+Then we need to create a fragment, that will be used for swiping. For this purpose we will be using a simple `EmptyFragment` with a text inside, that shows the page number. 
 
 ```java
 
@@ -88,26 +88,28 @@ By running this code, you'll be having a basic `ViewPager` implementation with 3
 
 For the `AdInterstitial` to work with the pager adapter, we need to *wrap* view pager in `AdInterstitial` container in XML layout file.
 
+
+We will customize basic ViewPager a bit for it to work properly with the `AdInterstitial`. Basicly what ViewPager need is to implement `PageableAdHandler` interface. This is already done for your convenience, so instead of using a default ViewPager, we will be using `BasicInterstitialPager`. 
+
+For more information, how to make such implementation, please look into **Advanced** documentation.
+
 ```xml
-
-<com.adform.sdk.pager.AdInterstitial
-    android:id="@+id/pager_container"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent">
-
-    <android.support.v4.view.ViewPager
-        android:id="@+id/pager"
+    <com.adform.sdk.pager.AdInterstitial
+        android:id="@+id/pager_container"
         android:layout_width="match_parent"
-        android:layout_height="match_parent" />
+        android:layout_height="match_parent">
 
-</com.adform.sdk.pager.AdInterstitial>
-    
+        <com.adform.sdk.pager.BasicInterstitialPager
+            android:id="@+id/pager"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+    </com.adform.sdk.pager.AdInterstitial>    
 ```
 
 Further implementation is more generic one, as it is not that different from `AdInline` or `AdOverlay`. First we get the `AdInterstitial` instance.
 
 ```java
-
 private AdInterstitial adInterstitial;
 
 @Override
@@ -116,14 +118,12 @@ protected void onCreate(Bundle savedInstanceState) {
     setContentView(R.layout.activity_adinterstitial);
     adInterstitial = (AdInterstitial) findViewById(R.id.pager_container);
     adInterstitial.setMasterTagId(12345);
-}
-    
+}    
 ```
 
 Provide it with mandatory world events **onResume**, **onPause**, **onDestroy**
 
 ```java
-
 @Override
 protected void onResume() {
     super.onResume();
@@ -143,10 +143,9 @@ protected void onDestroy() {
     super.onDestroy();
     if (adInterstitial != null)
         adInterstitial.destroy();
-}
-    
+}    
 ```
 
 Note that `Fragment` has slightly different methods than `Activity`, so if you are implementing code on `Fragment`, it should be `public void onResume()`, `public void onPause()`, `public void onDestroy()`.
     
-And thats it. It automatically loads and shows the ad whenever ad *loads successfully* and *page change has reaches the limit* (by default 3 page changes). 
+And that is it. It automatically loads and shows the ad whenever ad **loads successfully** and **page change has reaches the limit** (by default 3 page changes). 
