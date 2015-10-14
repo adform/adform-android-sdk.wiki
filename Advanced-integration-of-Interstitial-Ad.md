@@ -42,7 +42,7 @@ To implement such functionality yourself, you need to:
 * Extend ViewPager
 * Implement PageableAdHandler interface
 * Override initAdContainer(TouchHandler touchHandler)
-* Provide touch events from `onInterceptTouchEvent(MotionEvent ev)` method to the `TouchHandler`'s `handleTouch(MotionEvent event)` method.
+* Add logic when to pass touch events to the *WebView* and when to pass them down the *AdInterstitial* class.
 
 How to do all of this can be seen in the snippet below:
 
@@ -62,6 +62,8 @@ public class BasicInterstitialPager extends ViewPager implements PageableAdHandl
     @Override
     public boolean onInterceptTouchEvent(MotionEvent ev) {
         if (touchHandler == null)
+            return super.onInterceptTouchEvent(ev);
+        if (!touchHandler.isAdReady())
             return super.onInterceptTouchEvent(ev);
         return touchHandler.handleTouch(ev);
     }
