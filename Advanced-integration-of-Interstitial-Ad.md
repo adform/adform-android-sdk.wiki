@@ -35,7 +35,7 @@ pager.setOnPageChangeListener(new ViewPager.OnPageChangeListener() {
 ```
 #### Manualy implement PageableAdHandler interface
 
-For the `AdInterstitial` to work properly, it needs a ViewPager with `PageableAdHandler` interface. This is done automatically by using `BasicInterstitialPager` class instead of basic ViewPager. 
+For the `AdInterstitial` to work properly, it needs a ViewPager with `PageableAdHandler` interface. This is done automatically by using `BasicInterstitialPager` or `WebviewInterstitialPager` class instead of basic ViewPager. 
 
 To implement such functionality yourself, you need to: 
 	
@@ -56,7 +56,7 @@ To implement such functionality yourself, you need to:
         return super.onTouchEvent(ev);
     }
 ```
-* For WebView kind of content, we should implementing `onInterceptTouchEvent`, as WebviewInterstitialPager class does that by default:
+* For WebView kind of content, we should implementing `onInterceptTouchEvent`, as `WebviewInterstitialPager` class does that by default:
 
 ```java
     @Override
