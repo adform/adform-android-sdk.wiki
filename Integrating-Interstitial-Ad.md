@@ -89,7 +89,7 @@ By running this code, you'll be having a basic `ViewPager` implementation with 3
 For the `AdInterstitial` to work with the pager adapter, we need to *wrap* view pager in `AdInterstitial` container in XML layout file.
 
 
-We will customize basic ViewPager a bit for it to work properly with the `AdInterstitial`. Basicly what ViewPager need is to implement `PageableAdHandler` interface. This is already done for your convenience, so instead of using a default ViewPager, we will be using `BasicInterstitialPager`. 
+We will customize basic ViewPager a bit for it to work properly with the `AdInterstitial`. Basicly what ViewPager need is to implement `PageableAdHandler` interface. This is already done for your convenience, so instead of using a default ViewPager, we will be using `BasicInterstitialPager` or `WebviewInterstitialPager` if pager has items with webview content. 
 
 For more information, how to make such implementation, please look into **Advanced** documentation.
 

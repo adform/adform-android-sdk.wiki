@@ -29,7 +29,7 @@ Importing library can be achieved in two ways - manually and using maven reposit
 	    ...
         dependencies {
         	...
-			compile 'com.adform.adform_advertising_sdk:adform_advertising_sdk:2.2.2@aar'
+			compile 'com.adform.adform_advertising_sdk:adform_advertising_sdk:2.2.3@aar'
 			...
         }
         ...
@@ -51,7 +51,7 @@ Importing library can be achieved in two ways - manually and using maven reposit
 	    ...
         dependencies {
         	...
-			compile 'com.adform.adform_advertising_sdk:adform_advertising_sdk:2.2.2@aar'
+			compile 'com.adform.adform_advertising_sdk:adform_advertising_sdk:2.2.3@aar'
 			...
         }
         ...
@@ -98,7 +98,7 @@ android {
 dependencies {
     compile fileTree(dir: 'libs', include: ['*.jar'])
     compile 'com.google.android.gms:play-services-ads:7.8.0'
-	compile 'com.adform.adform_advertising_sdk:adform_advertising_sdk:2.2.2@aar'
+	compile 'com.adform.adform_advertising_sdk:adform_advertising_sdk:2.2.3@aar'
 
     // This is used if using maven repository
     // compile 'com.adform.adform_advertising_sdk:adform_advertising_sdk:2.2.2@aar'
