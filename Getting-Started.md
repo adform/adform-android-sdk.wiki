@@ -235,5 +235,15 @@ Update `AndroidManifest.xml` with additional information.
 
         
 ```
+
+## 6. Proguard(optional)
+
+If you use Proguard in your project, in order to prevent ProGuard from stripping away needed classes or class members, add a keep options to your ProGuard config:
+
+    -keepclassmembers class * {
+        @android.webkit.JavascriptInterface <methods>;
+    }
+
+    -keepattributes JavascriptInterface
   
 And you're set!
