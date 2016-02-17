@@ -121,6 +121,27 @@ adInline.setAdSize(new AdSize(320, 50));
 		
 ```
 
+* In order to set multiple ad sizes you can use
+
+In code: 
+
+```java
+
+adInline.setSupportedSizes(new AdSize(320, 50), new AdSize(300, 300), new AdSize(320, 160));
+		
+```
+
+ * If you want to support multiple ad sizes at the same placement without setting them, you could use additional dimensions feature.
+
+In code: 
+
+```java
+
+adInline.setEnabledAdditionalDimensions(true);
+		
+```
+
+
 * To set debug mode you can use
 
 In XML:
