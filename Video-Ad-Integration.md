@@ -74,3 +74,13 @@ adInline.setVideoPlayerSkinType(AdformEnum.VideoPlayerSkinType.DEFAULT);
 adInline.setVideoPlayerSkinType(AdformEnum.VideoPlayerSkinType.MINIMAL);
 	
 ```
+
+#### Video ads fallback
+
+In order to set up video ads fallback, you need to set fallback master tag of other HTML ad and enable this feature.
+
+```java
+adInline.setFallbackMasterTagId(123456);
+adInline.setEnableVideoFallback(true);
+	
+```
