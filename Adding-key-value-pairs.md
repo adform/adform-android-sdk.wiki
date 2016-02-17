@@ -5,3 +5,5 @@ adInline.addKeyValue("age", "30");
 adInline.addKeyValue("gender", "male");
 
 ```
+
+Both key and value have a 200 character limit.
