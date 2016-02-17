@@ -29,7 +29,7 @@ Importing library can be achieved in two ways - manually and using maven reposit
 	    ...
         dependencies {
         	...
-			compile 'com.adform.advertising.sdk:advertising-sdk:2.2.5@aar'
+			compile 'com.adform.advertising.sdk:advertising-sdk:2.3.0@aar'
 			...
         }
         ...
@@ -51,7 +51,7 @@ Importing library can be achieved in two ways - manually and using maven reposit
 	    ...
         dependencies {
         	...
-			compile 'com.adform.advertising.sdk:adform_advertising_sdk:2.2.5@aar'
+			compile 'com.adform.advertising.sdk:adform_advertising_sdk:2.3.0@aar'
 			...
         }
         ...
@@ -101,7 +101,7 @@ dependencies {
 	compile 'com.adform.advertising.sdk:adform_advertising_sdk:2.2.5@aar'
 
     // This is used if using maven repository
-    // compile 'com.adform.advertising.sdk:advertising-sdk:2.2.5@aar'
+    // compile 'com.adform.advertising.sdk:advertising-sdk:2.3.0@aar'
 
 }
 
