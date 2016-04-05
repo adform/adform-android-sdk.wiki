@@ -1,22 +1,20 @@
 ### Preparing view in code
 
-For the `AdInline` to load **video ads**, you need to integrate the ad view as described in [Integrating Inline Ad](https://github.com/adform/adform-android-sdk-dev/wiki/Integrating-Inline-Ad). The only thing that you need to change is setting property `setBannerType(AdInline.BannerType.VIDEO)`.
+For the `AdInline` to load **video ads**, you need to integrate the ad view as described in [Integrating Inline Ad](https://github.com/adform/adform-android-sdk-dev/wiki/Integrating-Inline-Ad).
 
 ```java
 adView = (AdInline) findViewById(R.id.custom_ad_view);
 adView.setMasterTagId(12345);
-adView.setBannerType(AdInline.BannerType.VIDEO);
 ```
 
 Now the view is ready to load video banners. Just execute `loadAd();` and banner will be loaded. 
 
 ```java
-
 adView.loadAd();
 
 ```
 
-Whole video ad set up can be found in **SampleDemo** app with its custom configuration settings. 
+It is no longer to required to set banner type for video ads, method `setBannerType(bannerType)` is deprecated. Whole video ad set up can be found in **SampleDemo** app with its custom configuration settings. 
 
 ### Custom properties
 
