@@ -121,6 +121,16 @@ adInline.setAdSize(new AdSize(320, 50));
 		
 ```
 
+* Smart size allows to display ad that fill the width of the screen. You could set smart size in this way:
+
+In code
+
+```java
+
+adInline.setAdSize(new SmartAdSize());
+		
+```
+
 * In order to set multiple ad sizes you can use
 
 In code: 
@@ -160,5 +170,15 @@ In code:
 ```java
 
 adInline.setDebugMode(true);
+		
+```
+
+* To set ad tag you can use
+
+In code: 
+
+```java
+
+adInline.setAdTag(yourAdTag);
 		
 ```
