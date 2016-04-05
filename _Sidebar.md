@@ -24,3 +24,4 @@
 * [Adding Key Value Pairs](Adding-key-value-pairs)
 * [Location](https://github.com/adform/adform-android-sdk/wiki/Location)
 * [Security](https://github.com/adform/adform-android-sdk/wiki/Security)
+* [Ad Tags](https://github.com/adform/adform-android-sdk/wiki/Ad-Tags)
