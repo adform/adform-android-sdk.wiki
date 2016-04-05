@@ -40,7 +40,23 @@ mAdInline.setStateListener(new AdStateListener() {
 }); 
         
 ```
-        		
+
+### Smart Ad Size
+
+Smart ad size banners allow for the rendering of full width ads across different devices and orientations by "smartly" sizing ad units according to screen size. Three ad heights (in dp, density-independent pixel) are available:
+
+32 - phones in landscape 
+50 - phones in portrait 
+90 - tablets in either orientation 
+
+More specifically, if the screen height of a device is between 400 and 720, an ad height of 50 is used in both orientations; for screen heights greater than 720, a 90 ad height is used.
+
+When an image ad won't take up the entire allotted space for the banner, it will be centered.
+
+To use banners with smart ad size, please use `setAdSize(adSize)` method. For example:        		
+
+	adInline.setAdSize(new SmartAdSize());
+
 ### Using animations
 
 View can be shown with a set of animations by providing animation type. This can be done by using one of the following methods. 
