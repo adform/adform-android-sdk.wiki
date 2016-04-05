@@ -26,3 +26,4 @@ Adform brings brand advertising to the programmatic era at scale, making display
 * [Adding Key Value Pairs](https://github.com/adform/adform-android-sdk/wiki/Adding-key-value-pairs)
 * [Location](https://github.com/adform/adform-android-sdk/wiki/Location)
 * [Security](https://github.com/adform/adform-android-sdk/wiki/Security)
+* [Ad Tags](https://github.com/adform/adform-android-sdk/wiki/Ad-Tags)
