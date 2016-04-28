@@ -1,4 +1,3 @@
-
 `AdHesion`'s implementation is similar to `AdInline`. Its the same wrapped view, but has additional parameter - `AdPositionType`, which defines the position it should align to, for ex.: top, bottom.
 
 ### Preparing view in xml
@@ -78,5 +77,25 @@ Note that `Fragment` has slightly different methods than `Activity`, so if you a
 ```java
 
 adInline.loadAd();
+		
+```
+
+## Close button
+
+AdHesion ads may have a close button at the top right corner. By default it is disabled, but you can enable the close button by calling `setShowCloseButton(boolean)` method.
+
+```java
+
+adInline. setShowCloseButton(true);
+		
+```
+
+## Autohide
+
+The adHesion ad unit has na autohide feature. If enabled, the ad unit will disappear when a viewer interacts with the screen, e.g., during content scrolling or zooming, and reappear when the interaction ends. This feature is disabled by default, but you can enable it by calling `setHideOnSwipe(boolean)` method.
+
+```java
+
+adInline.setHideOnSwipe(true);
 		
 ```
