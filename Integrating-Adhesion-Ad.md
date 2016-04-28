@@ -86,7 +86,7 @@ AdHesion ads may have a close button at the top right corner. By default it is d
 
 ```java
 
-adInline. setShowCloseButton(true);
+adInline.setShowCloseButton(true);
 		
 ```
 
