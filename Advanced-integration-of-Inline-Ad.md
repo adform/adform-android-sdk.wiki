@@ -41,6 +41,22 @@ mAdInline.setStateListener(new AdStateListener() {
         
 ```
 
+You can also use an `AdClickListener` that reports additional click view events.
+
+```java
+adInline.setAdClickListener(new AdClickListener() {
+    @Override
+    public void onAdClick(AdInline adInline) {
+   
+    }
+
+    @Override
+    public void onAdLeftApplication(AdInline adInline) {
+      
+    }
+});
+```
+
 ### Smart Ad Size
 
 Smart ad size banners allow for the rendering of full width ads across different devices and orientations by "smartly" sizing ad units according to screen size. Three ad heights (in dp, density-independent pixel) are available:
