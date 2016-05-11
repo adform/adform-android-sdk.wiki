@@ -16,6 +16,7 @@
 * [Advanced integration of Interstitial Ad](https://github.com/adform/adform-android-sdk/wiki/Advanced-integration-of-Interstitial-Ad)
 * [Advanced integration of Adhesion Ad](https://github.com/adform/adform-android-sdk/wiki/Advanced-integration-of-Adhesion-Ad)
 * [Advanced integration of AdInline ListView](https://github.com/adform/adform-android-sdk/wiki/Advanced-integration-of-AdInline-ListView)
+* [Advanced integration of AdInline RecyclerView](https://github.com/adform/adform-android-sdk/wiki/Advanced-integration-of-AdInline-RecyclerView)
 
 **Other**
 
