@@ -1,13 +1,3 @@
-### Preparing view in xml
-
-To add a banner view, insert a view with a path of `com.adform.sdk.pub.views.AdInline`. For the view to load an ad, you need to:
-
-* Define a master tag id by adding `mastertag_id`
-* Define banner size by adding `ad_width` and `ad_height`. 
-
-An example of view insert into a layout can be found below:
-
-```xml
 
 <com.adform.sdk.pub.views.AdInline
         android:id="@+id/custom_ad_view"
