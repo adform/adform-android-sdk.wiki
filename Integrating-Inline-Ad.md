@@ -79,8 +79,7 @@ adInline.loadAd();
 
 #### Parameter setting	
 
-Note that some parameters can be set from both, xml layout and programmable code. If both are set, setting from programmable code overrides the xml one.
-
+Note that some parameters can be set from both, xml layout and programmable code. If both are set, setting from prog
 * To set master tag you can use 
 In XML:
 
