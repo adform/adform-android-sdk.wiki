@@ -69,7 +69,7 @@ To set custom key value data (easy way of passing some data back to the ad that 
 
 In order to load Adform banners with Google DFP SDK using Adform Header Bidding SDK you need to follow these steps:
 
-   * Configure a creative for header bidding on DFP interface.
+   * Configure a creative for header bidding on DFP interface. Please visit our Publisher help center for more [information](http://publishers.adform.com/documentation/mobile/header-bidding-sdk/dfp/).
    * Import Adform Header Bidding SDK and Google DFP SDK to your project. For more information on Adform Header Bidding SDK integration take a look at the top of the document and more information about Google DFP SDK integration can be found [here](https://developers.google.com/mobile-ads-sdk/docs/dfp/android/quick-start).
  * Make a bid request using Adform Header Bidding SDK. 
 
