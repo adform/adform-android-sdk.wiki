@@ -161,7 +161,7 @@ Update `AndroidManifest.xml` with additional information.
 <!--[optional] This is needed when location data is used in ad requests-->
 <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
 <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
-
+<uses-feature android:name="android.hardware.location.gps" android:required="false" />
 ```
 
 * The SDK needs an additional window to display its various states. To do that, insert snippet shown below between `<application></application>` tags.
