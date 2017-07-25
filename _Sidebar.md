@@ -29,7 +29,7 @@
 * [Security](https://github.com/adform/adform-android-sdk/wiki/Security)
 * [Ad Tags](https://github.com/adform/adform-android-sdk/wiki/Ad-Tags)
 * [Header Bidding](https://github.com/adform/adform-android-sdk/wiki/Header-Bidding)
-* [Changing ADX domain](https://github.com/adform/adform-android-sdk/wiki/Chainging-ADX-Domain)
+* [Changing ADX domain](https://github.com/adform/adform-android-sdk/wiki/Changing-ADX-Domain)
 
 **Mediation adapters**
 
