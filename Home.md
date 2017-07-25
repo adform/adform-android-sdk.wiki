@@ -31,6 +31,7 @@ Adform brings brand advertising to the programmatic era at scale, making display
 * [Security](https://github.com/adform/adform-android-sdk/wiki/Security)
 * [Ad Tags](https://github.com/adform/adform-android-sdk/wiki/Ad-Tags)
 * [Header Bidding](https://github.com/adform/adform-android-sdk/wiki/Header-Bidding)
+* [Changing ADX Domain](https://github.com/adform/adform-android-sdk/wiki/Changing-ADX-Domain)
 
 ### **Mediation adapters**
 
