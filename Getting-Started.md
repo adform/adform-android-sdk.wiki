@@ -231,10 +231,10 @@ Update `AndroidManifest.xml` with additional information.
             android:name="com.adform.sdk.activities.AdActivity"
             android:configChanges="orientation|keyboard|keyboardHidden|screenSize|screenLayout|uiMode"
             android:theme="@android:style/Theme.Translucent.NoTitleBar" />
-    <activity
-                android:name="com.adform.sdk.activities.AdformBrowserActivity"
-                android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|uiMode|screenSize|smallestScreenSize"
-                android:theme="@android:style/Theme.NoTitleBar"/>    
+            <activity
+            android:name="com.adform.sdk.activities.AdformBrowserActivity"
+            android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|uiMode|screenSize|smallestScreenSize"
+            android:theme="@android:style/Theme.NoTitleBar"/>     
 
     </application>
 
