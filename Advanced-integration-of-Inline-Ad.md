@@ -88,7 +88,12 @@ When an image ad won't take up the entire allotted space for the banner, it will
 To use banners with smart ad size, please use `setAdSize(adSize)` method. For example:        		
 
 	adInline.setAdSize(new SmartAdSize());
-
+	
+### Ad opening
+By default Adform SDK will try to open ad in a external browser. To open ad using in app window, you have to change adform sdk settings, please use this method:
+```java
+AdformSDK.setOpenAdInInAppBrowser(true);
+```
 ### Using animations
 
 View can be shown with a set of animations by providing animation type. This can be done by using one of the following methods. 
