@@ -29,7 +29,7 @@ Importing library can be achieved in two ways - manually and using maven reposit
 	    ...
         dependencies {
         	...
-			compile 'com.adform.advertising.sdk:advertising-sdk:2.9.1@aar'
+			compile 'com.adform.advertising.sdk:advertising-sdk:2.10.0@aar'
 			...
         }
         ...
@@ -51,7 +51,7 @@ Importing library can be achieved in two ways - manually and using maven reposit
 	    ...
         dependencies {
         	...
-			compile 'com.adform.advertising.sdk:adform_advertising_sdk:2.9.1@aar'
+			compile 'com.adform.advertising.sdk:adform_advertising_sdk:2.10.0@aar'
 			...
         }
         ...
@@ -98,10 +98,10 @@ android {
 dependencies {
     compile fileTree(dir: 'libs', include: ['*.jar'])
     compile 'com.google.android.gms:play-services-ads:7.8.0'
-    compile 'com.adform.advertising.sdk:adform_advertising_sdk:2.9.1@aar'
+    compile 'com.adform.advertising.sdk:adform_advertising_sdk:2.10.0@aar'
 
     // This is used if using maven repository
-    // compile 'com.adform.advertising.sdk:advertising-sdk:2.9.1@aar'
+    // compile 'com.adform.advertising.sdk:advertising-sdk:2.10.0@aar'
 
 }
 
@@ -171,7 +171,10 @@ Update `AndroidManifest.xml` with additional information.
 <activity
         android:theme="@android:style/Theme.Translucent.NoTitleBar"
         android:name="com.adform.sdk.activities.AdActivity" android:configChanges="orientation|keyboard|keyboardHidden|screenSize|screenLayout|uiMode"/>
-                
+<activity
+        android:name="com.adform.sdk.activities.AdformBrowserActivity"
+        android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|uiMode|screenSize|smallestScreenSize"
+        android:theme="@android:style/Theme.NoTitleBar"/>                 
 ```
 
 * Sign app to use earlier created application class by adding `android:name=".DemoApplication"` in `<application>` properties.
@@ -228,6 +231,10 @@ Update `AndroidManifest.xml` with additional information.
             android:name="com.adform.sdk.activities.AdActivity"
             android:configChanges="orientation|keyboard|keyboardHidden|screenSize|screenLayout|uiMode"
             android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+    <activity
+                android:name="com.adform.sdk.activities.AdformBrowserActivity"
+                android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|uiMode|screenSize|smallestScreenSize"
+                android:theme="@android:style/Theme.NoTitleBar"/>    
 
     </application>
 
