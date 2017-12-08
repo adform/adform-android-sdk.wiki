@@ -88,6 +88,11 @@ When an image ad won't take up the entire allotted space for the banner, it will
 To use banners with smart ad size, please use `setAdSize(adSize)` method. For example:        		
 
 	adInline.setAdSize(new SmartAdSize());
+
+
+From 2.11.0 version it is possible to specify width and height values for SmartAdSize. In this way you could show an ad in any size you want, no matter what is set in the server side. 
+
+	adInline.setAdSize(new SmartAdSize(340, 210));
 	
 ### Ad opening
 By default Adform SDK will try to open ad in a external browser. To open ad using in app window, you have to change adform sdk settings, please use this method:
