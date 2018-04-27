@@ -30,6 +30,7 @@
 * [Ad Tags](https://github.com/adform/adform-android-sdk/wiki/Ad-Tags)
 * [Header Bidding](https://github.com/adform/adform-android-sdk/wiki/Header-Bidding)
 * [Changing ADX domain](https://github.com/adform/adform-android-sdk/wiki/Changing-ADX-Domain)
+* [Specifying banner loading behaviour](https://github.com/adform/adform-android-sdk/wiki/Specifying-banner-loading-behaviour)
 
 **Mediation adapters**
 
