@@ -3,7 +3,7 @@
 
 * AdformSDK runs on Android 4.0, so created project version should be 4.0 and above.
 
-![alt tag](img/Screenshot 2014-11-20 12.50.06.png)
+![alt tag](https://raw.githubusercontent.com/wiki/adform/adform-android-sdk/img/Screenshot%202014-11-20%2012.50.06.png)
 
 * The instructions described here are done on Android studio. These instructions should also be compatible with Intelli J.
 
@@ -40,11 +40,11 @@ Importing library can be achieved in two ways - manually and using maven reposit
 * Download project library `adform_advertising_sdk-[version].aar` latest version.
 * Insert library into your project.
 
-![alt tag](img/Screenshot 2014-11-20 12.52.22.png)
+![alt tag](https://raw.githubusercontent.com/wiki/adform/adform-android-sdk/img/Screenshot%202014-11-20%2012.52.22.png)
 
 * Right click it and hit `Add as Library...`
 
-![alt tag](img/Screenshot 2014-11-20 12.55.11.png)
+![alt tag](https://raw.githubusercontent.com/wiki/adform/adform-android-sdk/img/Screenshot%202014-11-20%2012.55.11.png)
 
 * Make sure it is loaded with gradle
 
