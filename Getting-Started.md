@@ -176,6 +176,9 @@ Update `AndroidManifest.xml` with additional information.
         android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|uiMode|screenSize|smallestScreenSize"
         android:theme="@android:style/Theme.NoTitleBar"/>                 
 ```
+* The SDK still uses Apache HTTP Legacy library, so you must include the following declaration within the <application> element of AndroidManifest.xml
+
+<uses-library android:name="org.apache.http.legacy" android:required="false" />
 
 * Sign app to use earlier created application class by adding `android:name=".DemoApplication"` in `<application>` properties.
 
@@ -235,6 +238,8 @@ Update `AndroidManifest.xml` with additional information.
             android:name="com.adform.sdk.activities.AdformBrowserActivity"
             android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|uiMode|screenSize|smallestScreenSize"
             android:theme="@android:style/Theme.NoTitleBar"/>     
+
+        <uses-library android:name="org.apache.http.legacy" android:required="false" />
 
     </application>
 
