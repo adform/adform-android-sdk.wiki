@@ -178,7 +178,9 @@ Update `AndroidManifest.xml` with additional information.
 ```
 * The SDK still uses Apache HTTP Legacy library, so you must include the following declaration within the <application> element of AndroidManifest.xml
 
+```xml
 <uses-library android:name="org.apache.http.legacy" android:required="false" />
+```
 
 * Sign app to use earlier created application class by adding `android:name=".DemoApplication"` in `<application>` properties.
 
