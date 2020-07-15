@@ -10,8 +10,6 @@
 
 ## 2. Setting up libraries
 
-Importing library can be achieved in two ways - manually and using maven repository. Its easier to use maven repository, though manual import may be used when specific version is needed.
-
 ### 2.1 Using maven repository
 
 
@@ -29,29 +27,8 @@ Importing library can be achieved in two ways - manually and using maven reposit
 	    ...
         dependencies {
         	...
-			implementation 'com.adform.advertising.sdk:advertising-sdk:2.15.0@aar'
-			...
-        }
-        ...
-        
-### 2.2 Manual import
-
-
-* Download project library `adform_advertising_sdk-[version].aar` latest version.
-* Insert library into your project.
-
-![alt tag](https://raw.githubusercontent.com/wiki/adform/adform-android-sdk/img/Screenshot%202014-11-20%2012.52.22.png)
-
-* Right click it and hit `Add as Library...`
-
-![alt tag](https://raw.githubusercontent.com/wiki/adform/adform-android-sdk/img/Screenshot%202014-11-20%2012.55.11.png)
-
-* Make sure it is loaded with gradle
-
-	    ...
-        dependencies {
-        	...
-			implementation 'com.adform.advertising.sdk:adform_advertising_sdk:2.15.0@aar'
+			implementation 'com.adform.advertising.sdk:advertising-sdk:2.16.0'
+                        implementation 'com.adform:adform-header-bidding-sdk:2.16.0'
 			...
         }
         ...
@@ -98,10 +75,9 @@ android {
 dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
     implementation 'com.google.android.gms:play-services-ads:18.2.0'
-    implementation 'com.adform.advertising.sdk:adform_advertising_sdk:2.15.0@aar'
 
-    // This is used if using maven repository
-    // implementation 'com.adform.advertising.sdk:advertising-sdk:2.15.0@aar'
+    implementation 'com.adform.advertising.sdk:advertising-sdk:2.16.0'
+    implementation 'com.adform:adform-header-bidding-sdk:2.16.0'
 
 }
 
