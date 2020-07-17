@@ -18,7 +18,6 @@
 	    ...
 		repositories {
     		maven { url "https://github.com/adform/adform-android-sdk/raw/master/releases/" }
-              maven { url "https://github.com/adform/adform-header-bidding-android/raw/master/releases/" }
 		}
         ...
 
