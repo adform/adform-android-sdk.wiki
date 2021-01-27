@@ -149,3 +149,28 @@ protected void onDestroy() {
 Note that `Fragment` has slightly different methods than `Activity`, so if you are implementing code on `Fragment`, it should be `public void onResume()`, `public void onPause()`, `public void onDestroy()`.
     
 And that is it. It automatically loads and shows the ad whenever ad **loads successfully** and **page change has reaches the limit** (by default 3 page changes). 
+
+### Custom Ad size
+
+* To set ad size you can use
+
+```java
+
+adInterstitial.setAdSize(new AdSize(320, 480));
+```
+
+ * If you want to support multiple ad sizes at the same placement without setting them, you could use additional dimensions feature.
+
+```java
+
+adInterstitial.setEnabledAdditionalDimensions(true);
+```
+
+
+* In order to set multiple ad sizes you can use
+
+```java
+
+adInterstitial.setSupportedAdSizes(new AdSize(320, 480), new AdSize(300, 300));
+```
+
