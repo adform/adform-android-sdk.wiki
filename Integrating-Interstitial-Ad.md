@@ -150,7 +150,7 @@ Note that `Fragment` has slightly different methods than `Activity`, so if you a
     
 And that is it. It automatically loads and shows the ad whenever ad **loads successfully** and **page change has reaches the limit** (by default 3 page changes). 
 
-### Custom Ad size
+### Custom ad size
 
 * To set ad size you can use
 
