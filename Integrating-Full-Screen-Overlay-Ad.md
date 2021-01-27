@@ -90,6 +90,8 @@ protected void onRestoreInstanceState(Bundle savedInstanceState) {
     
 Note that `Fragment` has slightly different methods than `Activity`, so if you are implementing code on `Fragment`, it should be `public void onResume()`, `public void onPause()`, `public void onDestroy()`, `public void onSaveInstanceState(Bundle outState)`, `public void onViewStateRestored(Bundle savedInstanceState)`.
 
+### AdSize
+
 * To set ad size you can use
 
 ```java
