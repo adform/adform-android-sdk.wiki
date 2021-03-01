@@ -32,6 +32,7 @@
 * [Changing ADX domain](https://github.com/adform/adform-android-sdk/wiki/Changing-ADX-Domain)
 * [Specifying banner loading behaviour](https://github.com/adform/adform-android-sdk/wiki/Specifying-banner-loading-behaviour)
 * [GDPR](https://github.com/adform/adform-android-sdk/wiki/GDPR)
+* [Logs](https://github.com/adform/adform-android-sdk/wiki/Enable-Disable-debug-logs)
 
 **Mediation adapters**
 
