@@ -30,6 +30,7 @@ Like `AdInline`, a set of world events ( **destroy**, **return**, **pause** ) mu
 	
 1) Get created view instance
 
+Java:
 ```java
 
 private AdHesion adHesion;
@@ -43,59 +44,99 @@ protected void onCreate(Bundle savedInstanceState) {
 
 ```
 
+Kotlin:
+```kotlin
+
+private lateinit var adHesion: AdHesion
+
+override fun onCreate(savedInstanceState: Bundle?) {
+    super.onCreate(savedInstanceState)
+    setContentView(R.layout.activity_adhesion)   
+    adHesion = findViewById(R.id.view_ad_hesion)
+}
+```
+
 2) Report **onDestroy**, **onResume**,**onPause** events to the view
 
+Java:
 ```java
 
 @Override
 protected void onResume() {
     super.onResume();
-    if (adHesion != null)
-        adHesion.onResume();
+    adHesion.onResume(); 
 }
 
 @Override
 protected void onPause() {
     super.onPause();
-    if (adHesion != null)
-        adHesion.onPause();
+    adHesion.onPause();
 }
 
 @Override
 protected void onDestroy() {
     super.onDestroy();
-    if (adHesion != null)
-        adHesion.destroy();
+    adHesion.destroy();
+}     
+```
+
+Kotlin:
+```kotlin
+
+override fun onResume() {
+    super.onResume()
+    adHesion.onResume()
 }
-        
+
+override fun onPause() {
+    super.onPause()
+    adHesion.onPause()
+}
+
+override fun onDestroy() {
+    super.onDestroy()
+    adHesion.destroy()
+}     
 ```
 
 Note that `Fragment` has slightly different methods than `Activity`, so if you are implementing code on `Fragment`, it should be `public void onResume()`, `public void onPause()`, `public void onDestroy()`.
 
 3) When ad is ready, use `loadAd()` to start loading.
 
+Java:
 ```java
+adInline.loadAd();	
+```
 
-adInline.loadAd();
-		
+Kotlin:
+```kotlin
+adInline.loadAd()
 ```
 
 ## Close button
 
 AdHesion ads may have a close button at the top right corner. By default it is disabled, but you can enable the close button by calling `setShowCloseButton(boolean)` method.
 
+Java:
 ```java
+adInline.setShowCloseButton(true);	
+```
 
-adInline.setShowCloseButton(true);
-		
+Kotlin:
+```kotlin
+adInline.showCloseButton = true	
 ```
 
 ## Autohide
 
 The adHesion ad unit has na autohide feature. If enabled, the ad unit will disappear when a viewer interacts with the screen, e.g., during content scrolling or zooming, and reappear when the interaction ends. This feature is disabled by default, but you can enable it by calling `setHideOnSwipe(boolean)` method.
 
+Java:
 ```java
+adInline.setHideOnSwipe(true);	
+```
 
-adInline.setHideOnSwipe(true);
-		
+Kotlin:
+```kotlin
+adInline.hideOnSwipe = true
 ```
