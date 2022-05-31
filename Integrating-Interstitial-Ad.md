@@ -109,6 +109,8 @@ For more information, how to make such implementation, please look into **Advanc
 
 Further implementation is more generic one, as it is not that different from `AdInline` or `AdOverlay`. First we get the `AdInterstitial` instance.
 
+Java:
+
 ```java
 private AdInterstitial adInterstitial;
 
@@ -121,29 +123,59 @@ protected void onCreate(Bundle savedInstanceState) {
 }    
 ```
 
+Kotlin:
+
+```kotlin
+private lateinit var adInterstitial: AdInterstitial
+
+override fun onCreate(savedInstanceState: Bundle?) {
+    super.onCreate(savedInstanceState)
+    setContentView(R.layout.activity_adinterstitial)
+    adInterstitial = findViewById(R.id.pager_container)
+    adInterstitial.setMasterTagId(12345)
+}    
+```
+
 Provide it with mandatory world events **onResume**, **onPause**, **onDestroy**
 
+Java:
 ```java
 @Override
 protected void onResume() {
     super.onResume();
-    if (adInterstitial != null)
-        adInterstitial.onResume();
+    adInterstitial.onResume();
 }
 
 @Override
 protected void onPause() {
     super.onPause();
-    if (adInterstitial != null)
-        adInterstitial.onPause();
+    adInterstitial.onPause();   
 }
 
 @Override
 protected void onDestroy() {
     super.onDestroy();
-    if (adInterstitial != null)
-        adInterstitial.destroy();
+    adInterstitial.destroy();
 }    
+```
+
+Kotlin:
+```kotlin
+
+override fun onResume() {
+    super.onResume()
+    adInterstitial.onResume()
+}
+
+override fun onPause() {
+    super.onPause()
+    adInterstitial.onPause()
+}
+
+override fun onDestroy() {
+    super.onDestroy()
+    adInterstitial.destroy()
+}     
 ```
 
 Note that `Fragment` has slightly different methods than `Activity`, so if you are implementing code on `Fragment`, it should be `public void onResume()`, `public void onPause()`, `public void onDestroy()`.
@@ -154,23 +186,36 @@ And that is it. It automatically loads and shows the ad whenever ad **loads succ
 
 * To set ad size you can use
 
+Java:
 ```java
-
 adInterstitial.setAdSize(new AdSize(320, 480));
+```
+
+Kotlin:
+```kotlin
+adInterstitial.adSize = AdSize(320, 480)
 ```
 
  * If you want to support multiple ad sizes at the same placement without setting them, you could use additional dimensions feature.
 
+Java:
 ```java
-
 adInterstitial.setEnabledAdditionalDimensions(true);
 ```
 
+Kotlin:
+```kotlin
+adInterstitial.enabledAdditionalDimensions = true
+```
 
 * In order to set multiple ad sizes you can use
 
+Java:
 ```java
-
 adInterstitial.setSupportedAdSizes(new AdSize(320, 480), new AdSize(300, 300));
 ```
 
+Kotlin:
+```kotlin
+adInterstitial.setSupportedAdSizes(AdSize(320, 480), AdSize(300, 300))
+```
