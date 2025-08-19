@@ -15,7 +15,7 @@ Mediation Adapter integrated in the mediation waterfall
 
 Maven/Gradle:
 
-`implementation 'com.adform:adform-header-bidding-sdk:2.20.0'`
+`implementation 'com.adform:adform-header-bidding-sdk:2.21.0'`
 
 #### 2. Configure Admob mediation
 
