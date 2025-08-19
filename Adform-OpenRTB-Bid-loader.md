@@ -14,6 +14,10 @@ This guide explains how to integrate and use the OpenRTBBidLoader in your Androi
 
 Maven/Gradle:
 
+`repositories {
+    maven { url "https://github.com/adform/adform-android-sdk/raw/master/releases/" }
+}`
+
 `implementation 'com.adform:adform-header-bidding-sdk:2.21.0'`
 
 #### 2. Create an OpenRTB Request
