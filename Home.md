@@ -36,10 +36,6 @@ Adform brings brand advertising to the programmatic era at scale, making display
 * [GDPR](https://github.com/adform/adform-android-sdk/wiki/GDPR)
 * [Logs](https://github.com/adform/adform-android-sdk/wiki/Enable-Disable-debug-logs)
 
-### **Mediation adapters**
-
-* [AdMob](https://github.com/adform/adform-android-sdk/wiki/Advertising-SDK-adapter-for-AdMob-mediation)
-* [DFP](https://github.com/adform/adform-android-sdk/wiki/Advertising-SDK-adapter-for-DFP-mediation)
 
 ### **Plugins**
 
