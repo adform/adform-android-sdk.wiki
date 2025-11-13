@@ -34,11 +34,6 @@
 * [GDPR](https://github.com/adform/adform-android-sdk/wiki/GDPR)
 * [Logs](https://github.com/adform/adform-android-sdk/wiki/Enable-Disable-debug-logs)
 
-**Mediation adapters**
-
-* [AdMob](https://github.com/adform/adform-android-sdk/wiki/Advertising-SDK-adapter-for-AdMob-mediation)
-* [DFP](https://github.com/adform/adform-android-sdk/wiki/Advertising-SDK-adapter-for-DFP-mediation)
-
 **Plugins**
 
 * [Unity](https://github.com/adform/adform-advertising-sdk-unity-plugin)
