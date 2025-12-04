@@ -27,7 +27,7 @@
 	    ...
         dependencies {
         	...
-			implementation 'com.adform.advertising.sdk:advertising-sdk:2.19.2'
+			implementation 'com.adform.advertising.sdk:advertising-sdk:2.22.0'
 		      ...
         }
         ...
@@ -75,7 +75,7 @@ dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
     implementation 'com.google.android.gms:play-services-ads:18.2.0'
 
-    implementation 'com.adform.advertising.sdk:advertising-sdk:2.19.2'
+    implementation 'com.adform.advertising.sdk:advertising-sdk:2.22.0'
 
 }
 
