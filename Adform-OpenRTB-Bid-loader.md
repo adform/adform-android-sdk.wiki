@@ -110,3 +110,63 @@ assets.add(assetDescription);
 // Add other assets...  
 nativeRequest.assets = assets;  
 ```
+
+## 🧩 Advanced Usage: User Data (Segments/Taxonomies)
+
+You can enrich a request with user data segments (IAB Audience Taxonomy or first‑party data). The SDK supports providing an array of OpenRTBRequest.User.Data objects via the builder.
+
+Example:
+
+```java
+// Configure user data provider with IAB segtax and segments
+OpenRTBRequest.User.Data data = new OpenRTBRequest.User.Data();
+data.name = "dataprovider.com"; // Optional provider name
+
+// Optional ext fields
+java.util.Map<String, Object> dataExt = new java.util.HashMap<>();
+dataExt.put("segtax", 4);               // IAB Audience Taxonomy v2.0 = 4 (example)
+java.util.List<String> cids = new java.util.ArrayList<>();
+cids.add("iris_c73g5jq96mwso4d8");      // Example provider/customer ID
+dataExt.put("cids", cids);
+data.ext = dataExt;
+
+// Provide audience segments
+OpenRTBRequest.User.Segment s1 = new OpenRTBRequest.User.Segment();
+s1.id = "23"; // IAB segment ID
+OpenRTBRequest.User.Segment s2 = new OpenRTBRequest.User.Segment();
+s2.id = "48";
+data.segment = new OpenRTBRequest.User.Segment[]{ s1, s2 };
+
+// Build the request and attach user data array
+OpenRTBRequest.Imp imp = new OpenRTBRequest.Imp();
+imp.id = "1";
+imp.tagid = "1151535";
+imp.nativeAd = nativeAd;
+
+OpenRTBRequest request = new OpenRTBRequest.Builder()
+    .setId("322a0c8ff399a7")
+    .setImpression(java.util.Collections.singletonList(imp))
+    .setUserData(new OpenRTBRequest.User.Data[]{ data })
+    .build(context);
+```
+
+Limits:
+- Maximum distinct taxonomies (User.Data objects) in user.data: 5. If you provide more than 5 providers/taxonomies, extras are ignored during serialization (truncated).
+- Maximum segments per taxonomy: 20. If more than 20 segments are supplied in data.segment, only the first 20 are serialized, preserving order.
+- Truncation is logged (warnings) by the serializer.
+
+
+## ➕ Advanced Usage: MultiBid
+
+MultiBid - a solution that allows to receive multiple bid responses for single bid request. When enabled, the response may contain multiple bids. By default this option is disabled.
+
+How to enable:
+
+```java
+OpenRTBRequest request = new OpenRTBRequest.Builder()
+    .setId("322a0c8ff399a7")
+    .setImpression(java.util.Collections.singletonList(imp))
+    .setMultiBid(true)
+    .build(context);
+```
+
